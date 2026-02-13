@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<!-- Google Fonts for romantic style -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Dancing Script', cursive;
+    background: linear-gradient(to bottom right, #ff9ecf, #ffd6e8);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    color: #fff;
+    font-size: 48px;
+    margin-top: 50px;
+    text-shadow: 2px 2px 6px #ff4d88;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    margin: 15px;
+    font-family: 'Dancing Script', cursive;
+    background-color: #ff4d88;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+#teddy {
+    width: 250px;
+    margin-top: 50px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+#teddy:hover {
+    transform: scale(1.1);
+}
+
+#result {
+    color: white;
+    font-size: 26px;
+    margin-top: 20px;
+}
+
+#lovePic {
+    display: none;
+    width: 250px;
+    margin-top: 30px;
+    border-radius: 20px;
+    border: 6px solid white;
+    box-shadow: 0 0 20px pink;
+}
+
+#caption {
+    display: none;
+    color: white;
+    font-size: 22px;
+    margin-top: 20px;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4d88;
+    font-size: 25px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+#spotifyLink {
+    display: none;
+    margin-top: 20px;
+    font-size: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>Click Me 💖</h1>
+
+<img id="teddy" src="teddy.png" alt="Teddy holding heart">
+
+<div id="result"></div>
+
+<img id="lovePic" src="us1.jpeg" alt="Couple photo">
+
+<p id="caption">
+13 February — the day a stranger found me through a screen<br>
+and somehow learned the language of my silence.<br><br>
+We began as two unknown souls on Snapchat,<br>
+typing careful words,<br>
+circling conversations like shy hearts afraid to fall —<br>
+yet you stayed, patient, warm,<br>
+pulling laughter out of me like sunrise after a long night.<br><br>
+A simple show we both loved became our bridge —<br>
+and in those late calls and shared smiles,<br>
+a friendship bloomed so deeply<br>
+I didn’t see the love quietly growing in your chest.<br><br>
+When you first confessed, I chose friendship…<br>
+and you chose to stay. You stayed —<br>
+and that is where your love proved its strength.<br><br>
+The first time I saw you in that little shop across my hostel,<br>
+the world paused.<br>
+You stood there — familiar yet new —<br>
+and my heart whispered,<br>
+<i>“Here is someone you were meant to find.”</i><br><br>
+Time carried us gently to that day you admitted your feelings still lived for me,<br>
+and our first date felt written by fate itself —<br>
+walking into the temple,<br>
+you held my hand like a promise,<br>
+and in your eyes I saw a lifetime waiting.<br><br>
+You called me <i>ma</i>, made me your comfort, your home,<br>
+and in loving you I found pieces of myself I didn’t know were missing.<br><br>
+Since the day we became <i>us</i>,<br>
+you have been my shelter in storms,<br>
+my laughter in chaos,<br>
+my best friend, my safe place,<br>
+my family in human form.<br><br>
+We have argued, cried, misunderstood —<br>
+but every single time,<br>
+love chose louder than pride.<br>
+We chose each other. Always.<br><br>
+From strangers… to best friends… to the love that carries my heartbeat —<br>
+you are my lifeline,<br>
+my favorite chapter,<br>
+my forever story.<br><br>
+This Valentine’s Day and every day after, know this:<br>
+I love you in the quiet moments,<br>
+in the loud laughter,<br>
+in the fights we survive,<br>
+and in the future we are building.<br>
+I loved you when I didn’t know I would.<br>
+I love you now with certainty.<br>
+And I will love you through every version of us still waiting to exist.<br><br>
+Forever yours — today, tomorrow, always.
+</p>
+
+<p id="spotifyLink">
+🎵 Listen to our song: 
+<a href="https://open.spotify.com/track/2unhBSPWS4Cpn5EfIKbAxG?si=dc0c7d463fee4bb2" target="_blank" style="color:white; text-decoration: underline;">
+Open in Spotify
+</a>
+</p>
+
+<audio id="bgMusic" loop>
+    <source src="romantic-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Create hearts animation
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}
+
+// Create Yes/No buttons dynamically
+let yesBtn = document.createElement("button");
+yesBtn.innerText = "Yes 💖";
+yesBtn.id = "yesBtn";
+yesBtn.style.display = "none";
+yesBtn.onclick = yesClick;
+document.body.appendChild(yesBtn);
+
+let noBtn = document.createElement("button");
+noBtn.innerText = "No 😢";
+noBtn.id = "noBtn";
+noBtn.style.display = "none";
+noBtn.onclick = noClick;
+document.body.appendChild(noBtn);
+
+// Teddy click event
+document.getElementById("teddy").onclick = function() {
+    document.getElementById("result").innerHTML = "Will you be my Valentine? 💕";
+
+    yesBtn.style.display = "inline-block";
+    noBtn.style.display = "inline-block";
+}
+
+// Pictures array
+const pics = ["us1.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","us6.jpeg","us7.jpeg"];
+let picIndex = 0;
+
+// Yes button click
+function yesClick() {
+    document.getElementById("result").innerHTML = "Happy Valentine Day!!! I Love You Baby 😘❤️🏹";
+    document.getElementById("teddy").style.display = "none";
+    document.getElementById("caption").style.display = "block";
+    document.getElementById("spotifyLink").style.display = "block";
+
+    const music = document.getElementById("bgMusic");
+    music.play().catch(() => {
+        alert("Click Yes again if the music doesn't start due to browser restrictions.");
+    });
+
+    // Hearts animation
+    for (let i = 0; i < 25; i++) {
+        setTimeout(createHeart, i * 120);
+    }
+
+    // Show and cycle pictures
+    const lovePic = document.getElementById("lovePic");
+    lovePic.style.display = "block";
+    lovePic.src = pics[picIndex];
+
+    setInterval(() => {
+        picIndex = (picIndex + 1) % pics.length;
+        lovePic.src = pics[picIndex];
+    }, 3000);
+}
+
+// No button click
+function noClick() {
+    document.getElementById("result").innerHTML = "Aww… my heart is sad 🥺💔 Try again?";
+}
+</script>
+
+</body>
+</html>
